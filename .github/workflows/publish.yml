@@ -1,0 +1,48 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore Litmus.Evals.sln
+
+      - name: Build
+        run: dotnet build Litmus.Evals.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test Litmus.Evals.sln --configuration Release --no-build
+
+      - name: Pack
+        run: |
+          dotnet pack src/Litmus.Evals/Litmus.Evals.csproj --configuration Release --no-build --output ./nupkgs
+          dotnet pack src/Litmus.Evals.Cli/Litmus.Evals.Cli.csproj --configuration Release --no-build --output ./nupkgs
+
+      - name: NuGet login (OIDC -> temporary API key)
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to NuGet.org
+        run: dotnet nuget push "./nupkgs/*.nupkg" --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

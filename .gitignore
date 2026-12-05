@@ -1,0 +1,26 @@
+# Build results
+bin/
+obj/
+out/
+
+# Rider / ReSharper
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# Test results
+TestResults/
+*.trx
+
+# OS
+.DS_Store

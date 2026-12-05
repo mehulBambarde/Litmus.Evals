@@ -5,17 +5,17 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Litmus.Evals", "src\Litmus.Evals\Litmus.Evals.csproj", "{02A3C7ED-A2D6-4F2E-B592-4A325E9C28A8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LitmusTest.Evals", "src\LitmusTest.Evals\LitmusTest.Evals.csproj", "{02A3C7ED-A2D6-4F2E-B592-4A325E9C28A8}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Litmus.Evals.Tests", "tests\Litmus.Evals.Tests\Litmus.Evals.Tests.csproj", "{C91771C0-0A25-4EED-A266-847D03A451CD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LitmusTest.Evals.Tests", "tests\LitmusTest.Evals.Tests\LitmusTest.Evals.Tests.csproj", "{C91771C0-0A25-4EED-A266-847D03A451CD}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{5D20AA90-6969-D8BD-9DCD-8634F4692FDA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Litmus.Evals.Sample", "samples\Litmus.Evals.Sample\Litmus.Evals.Sample.csproj", "{2D884DD1-1D9D-4D5D-B7C5-1421E975A5F2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LitmusTest.Evals.Sample", "samples\LitmusTest.Evals.Sample\LitmusTest.Evals.Sample.csproj", "{2D884DD1-1D9D-4D5D-B7C5-1421E975A5F2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Litmus.Evals.Cli", "src\Litmus.Evals.Cli\Litmus.Evals.Cli.csproj", "{6065140E-4987-45DB-8259-1BD000A030D9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LitmusTest.Evals.Cli", "src\LitmusTest.Evals.Cli\LitmusTest.Evals.Cli.csproj", "{6065140E-4987-45DB-8259-1BD000A030D9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

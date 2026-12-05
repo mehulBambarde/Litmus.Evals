@@ -1,13 +1,13 @@
-# Litmus.Evals
+# LitmusTest.Evals
 
 Deterministic-first evals for LLM output: cheap code-based checks run first, with an LLM judge as an optional later step.
 
-The idea: most things worth checking about an LLM's output (does a number it quotes actually appear in the source, is the output empty, does it contain banned phrases, ...) can be verified with plain code, far more cheaply and reliably than by asking another LLM. Litmus.Evals runs those checks first and treats an LLM judge as a fallback for the subset of questions code genuinely can't answer.
+The idea: most things worth checking about an LLM's output (does a number it quotes actually appear in the source, is the output empty, does it contain banned phrases, ...) can be verified with plain code, far more cheaply and reliably than by asking another LLM. LitmusTest.Evals runs those checks first and treats an LLM judge as a fallback for the subset of questions code genuinely can't answer.
 
 ## Install
 
 ```sh
-dotnet add package Litmus.Evals --version 0.1.0-alpha
+dotnet add package LitmusTest.Evals --version 0.1.0-alpha
 ```
 
 > Not yet published to NuGet — see [Status](#status).
@@ -15,8 +15,8 @@ dotnet add package Litmus.Evals --version 0.1.0-alpha
 ## Quickstart
 
 ```csharp
-using Litmus.Evals;
-using Litmus.Evals.Checks;
+using LitmusTest.Evals;
+using LitmusTest.Evals.Checks;
 
 var context = new EvaluationContext(
     Output: "Revenue grew 12.4% to £4.5m in Q3, beating expectations.",
@@ -28,7 +28,7 @@ var result = await evaluator.RunAsync(context);
 Console.WriteLine(result.Passed); // true — 12.4% and £4.5m are both grounded in the source within tolerance
 ```
 
-A runnable version of this lives in [`samples/Litmus.Evals.Sample`](samples/Litmus.Evals.Sample).
+A runnable version of this lives in [`samples/LitmusTest.Evals.Sample`](samples/LitmusTest.Evals.Sample).
 
 ## Writing your own checks
 
@@ -80,10 +80,10 @@ var result = await EvaluationPipeline.RunAsync(
 
 ## CLI
 
-`Litmus.Evals.Cli` runs the built-in checks from the command line, for CI pipelines that don't want to write C#. Install it as a .NET global tool:
+`LitmusTest.Evals.Cli` runs the built-in checks from the command line, for CI pipelines that don't want to write C#. Install it as a .NET global tool:
 
 ```sh
-dotnet tool install -g Litmus.Evals.Cli --version 0.1.0-alpha
+dotnet tool install -g LitmusTest.Evals.Cli --version 0.1.0-alpha
 ```
 
 ```sh

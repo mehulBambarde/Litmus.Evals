@@ -1,4 +1,4 @@
-namespace Litmus.Evals.Checks;
+namespace LitmusTest.Evals.Checks;
 
 public sealed class NumericGroundingCheck(double relativeTolerance = 0.005) : ICheck
 {

@@ -25,18 +25,18 @@ jobs:
             10.0.x
 
       - name: Restore
-        run: dotnet restore Litmus.Evals.sln
+        run: dotnet restore LitmusTest.Evals.sln
 
       - name: Build
-        run: dotnet build Litmus.Evals.sln --configuration Release --no-restore
+        run: dotnet build LitmusTest.Evals.sln --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test Litmus.Evals.sln --configuration Release --no-build
+        run: dotnet test LitmusTest.Evals.sln --configuration Release --no-build
 
       - name: Pack
         run: |
-          dotnet pack src/Litmus.Evals/Litmus.Evals.csproj --configuration Release --no-build --output ./nupkgs
-          dotnet pack src/Litmus.Evals.Cli/Litmus.Evals.Cli.csproj --configuration Release --no-build --output ./nupkgs
+          dotnet pack src/LitmusTest.Evals/LitmusTest.Evals.csproj --configuration Release --no-build --output ./nupkgs
+          dotnet pack src/LitmusTest.Evals.Cli/LitmusTest.Evals.Cli.csproj --configuration Release --no-build --output ./nupkgs
 
       - name: NuGet login (OIDC -> temporary API key)
         uses: NuGet/login@v1

@@ -1,4 +1,4 @@
-namespace Litmus.Evals;
+namespace LitmusTest.Evals;
 
 public interface ICheck
 {

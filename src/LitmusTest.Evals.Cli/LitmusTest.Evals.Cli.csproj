@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\Litmus.Evals\Litmus.Evals.csproj" />
+    <ProjectReference Include="..\LitmusTest.Evals\LitmusTest.Evals.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -12,10 +12,10 @@
   <PropertyGroup>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>litmus-evals</ToolCommandName>
-    <PackageId>Litmus.Evals.Cli</PackageId>
+    <PackageId>LitmusTest.Evals.Cli</PackageId>
     <Version>0.1.0-alpha</Version>
     <Authors>Mehul Bambarde</Authors>
-    <Description>Command-line runner for Litmus.Evals checks, for CI pipelines that don't want to write C#.</Description>
+    <Description>Command-line runner for LitmusTest.Evals checks, for CI pipelines that don't want to write C#.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>llm;evals;ai;grounding;testing;cli</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>

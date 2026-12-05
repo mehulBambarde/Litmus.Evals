@@ -1,8 +1,8 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Litmus.Evals;
-using Litmus.Evals.Checks;
+using LitmusTest.Evals;
+using LitmusTest.Evals.Checks;
 
 if (args.Length == 0 || args[0] != "check")
 {

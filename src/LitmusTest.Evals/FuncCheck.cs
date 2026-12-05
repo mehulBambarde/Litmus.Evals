@@ -1,4 +1,4 @@
-namespace Litmus.Evals;
+namespace LitmusTest.Evals;
 
 internal sealed class FuncCheck(
     string name,

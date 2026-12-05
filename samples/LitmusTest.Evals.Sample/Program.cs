@@ -1,5 +1,5 @@
-using Litmus.Evals;
-using Litmus.Evals.Checks;
+using LitmusTest.Evals;
+using LitmusTest.Evals.Checks;
 
 var context = new EvaluationContext(
     Output: "Revenue grew 12.4% to £4.5m in Q3, beating expectations.",

@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Litmus.Evals.Checks;
+namespace LitmusTest.Evals.Checks;
 
 public sealed record ExtractedNumber(double Value, string Text);
 

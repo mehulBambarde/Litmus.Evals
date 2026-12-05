@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Litmus.Evals\Litmus.Evals.csproj" />
+    <ProjectReference Include="..\..\src\LitmusTest.Evals\LitmusTest.Evals.csproj" />
   </ItemGroup>
 
 </Project>

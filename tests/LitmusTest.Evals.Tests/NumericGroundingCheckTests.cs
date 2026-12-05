@@ -1,6 +1,6 @@
-using Litmus.Evals.Checks;
+using LitmusTest.Evals.Checks;
 
-namespace Litmus.Evals.Tests;
+namespace LitmusTest.Evals.Tests;
 
 public class NumericGroundingCheckTests
 {

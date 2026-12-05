@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Litmus.Evals;
+namespace LitmusTest.Evals;
 
 public sealed class LlmJudgeCheck(
     string name,

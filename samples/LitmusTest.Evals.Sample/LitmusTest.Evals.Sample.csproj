@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Litmus.Evals\Litmus.Evals.csproj" />
+    <ProjectReference Include="..\..\src\LitmusTest.Evals\LitmusTest.Evals.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

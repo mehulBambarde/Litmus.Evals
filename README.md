@@ -2,7 +2,7 @@
 
 Deterministic-first evals for LLM output: cheap code-based checks run first, with an LLM judge as an optional later step.
 
-The idea: most things worth checking about an LLM's output (does a number it quotes actually appear in the source, is the output empty, does it contain banned phrases, ...) can be verified with plain code, far more cheaply and reliably than by asking another LLM. Litmus.Evals runs those checks first and treats an LLM judge as a fallback for the subset of questions code genuinely can't answer — not yet implemented, see [Roadmap](#roadmap).
+The idea: most things worth checking about an LLM's output (does a number it quotes actually appear in the source, is the output empty, does it contain banned phrases, ...) can be verified with plain code, far more cheaply and reliably than by asking another LLM. Litmus.Evals runs those checks first and treats an LLM judge as a fallback for the subset of questions code genuinely can't answer.
 
 ## Install
 
@@ -55,13 +55,54 @@ An async overload is also available for checks that need to call out (a database
 
 - **`NumericGroundingCheck`** — extracts every number from the output (handling currency, percentages, and magnitude words like "1.2 million") and reports an `Error` for any that doesn't appear in the source within a configurable relative tolerance (default 0.5%).
 
+## LLM judge
+
+`LlmJudgeCheck` is an `ICheck` that asks an LLM to find the subset of issues plain code can't (tone, nuance, instruction-following). It's provider-agnostic: you implement a tiny `IJudgeClient` wrapping whatever client you already have (a raw API call or an Agent), and hand `LlmJudgeCheck` your eval prompt:
+
+```csharp
+public sealed class MyClient : IJudgeClient
+{
+    public async ValueTask<string> AskAsync(string prompt, CancellationToken ct = default) =>
+        await myAnthropicOrAgentClient.CompleteAsync(prompt, ct);
+}
+
+var judge = new LlmJudgeCheck("Tone", new MyClient(), "Flag any dismissive or overconfident tone.");
+```
+
+Use `EvaluationPipeline.RunAsync` to run the judge only when it's worth the API call — by default, only when the deterministic checks already passed:
+
+```csharp
+var result = await EvaluationPipeline.RunAsync(
+    context,
+    deterministicChecks: [new NumericGroundingCheck()],
+    judge: judge);
+```
+
+## CLI
+
+`Litmus.Evals.Cli` runs the built-in checks from the command line, for CI pipelines that don't want to write C#. Install it as a .NET global tool:
+
+```sh
+dotnet tool install -g Litmus.Evals.Cli --version 0.1.0-alpha
+```
+
+```sh
+litmus-evals check --output "Revenue grew 50%." --source "Revenue grew 12.43% last year."
+# Passed: False
+#   [Error] NumericGrounding: '50%' was not found in the source. Closest source value: '12.43%'.
+# exit code 1
+
+litmus-evals check --output-file out.txt --source-file src.txt --tolerance 0.01 --format json
+```
+
+Exit code is `0` on pass, `1` on a failed eval, `2` on a usage error.
+
 ## Roadmap
 
 This is an early preview. Not yet implemented:
 
-- **LLM judge** — an optional `ICheck` that defers to an LLM for the subset of questions code can't answer, running only after the deterministic checks.
-- **CLI** — a command-line runner for CI pipelines that don't want to write C#.
-- **CI** — automated build/test on this repo itself.
+- **Plugin loading in the CLI** — running your own custom `ICheck`s from the command line, not just the built-in ones.
+- **Judge-check plugging into the CLI** — wiring an `IJudgeClient` from CLI config/flags.
 
 ## Status
 

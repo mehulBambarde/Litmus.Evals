@@ -7,7 +7,12 @@ var context = new EvaluationContext(
     Output: "Revenue grew 12.4% to £4.5m in Q3.",
     Source: "Revenue grew 12.43% to £4.5 million in the third quarter.");
 
-var evaluator = new Evaluator([new NumericGroundingCheck()]);
+var noEmptyOutput = Check.From("NoEmptyOutput", ctx =>
+    string.IsNullOrWhiteSpace(ctx.Output)
+        ? [new Finding("NoEmptyOutput", Severity.Error, "output was empty", ctx.Output)]
+        : []);
+
+var evaluator = new Evaluator([new NumericGroundingCheck(), noEmptyOutput]);
 var result = await evaluator.RunAsync(context);
 
 Console.WriteLine(result.Passed); // true

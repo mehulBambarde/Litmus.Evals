@@ -10,7 +10,7 @@ The idea: most things worth checking about an LLM's output (does a number it quo
 dotnet add package LitmusTest.Evals --version 0.1.1-alpha
 ```
 
-> Not yet published to NuGet — see [Status](#status).
+Published at [nuget.org/packages/LitmusTest.Evals](https://www.nuget.org/packages/LitmusTest.Evals).
 
 ## Quickstart
 

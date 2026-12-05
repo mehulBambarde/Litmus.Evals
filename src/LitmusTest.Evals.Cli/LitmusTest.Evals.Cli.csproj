@@ -13,7 +13,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>litmus-evals</ToolCommandName>
     <PackageId>LitmusTest.Evals.Cli</PackageId>
-    <Version>0.1.0-alpha</Version>
+    <Version>0.1.1-alpha</Version>
     <Authors>Mehul Bambarde</Authors>
     <Description>Command-line runner for LitmusTest.Evals checks, for CI pipelines that don't want to write C#.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

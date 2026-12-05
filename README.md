@@ -7,7 +7,7 @@ The idea: most things worth checking about an LLM's output (does a number it quo
 ## Install
 
 ```sh
-dotnet add package LitmusTest.Evals --version 0.1.0-alpha
+dotnet add package LitmusTest.Evals --version 0.1.1-alpha
 ```
 
 > Not yet published to NuGet — see [Status](#status).
@@ -83,7 +83,7 @@ var result = await EvaluationPipeline.RunAsync(
 `LitmusTest.Evals.Cli` runs the built-in checks from the command line, for CI pipelines that don't want to write C#. Install it as a .NET global tool:
 
 ```sh
-dotnet tool install -g LitmusTest.Evals.Cli --version 0.1.0-alpha
+dotnet tool install -g LitmusTest.Evals.Cli --version 0.1.1-alpha
 ```
 
 ```sh
@@ -106,7 +106,7 @@ This is an early preview. Not yet implemented:
 
 ## Status
 
-Early preview. The public API is incomplete and may change without notice between `0.1.0-alpha` and `1.0`.
+Early preview. The public API is incomplete and may change without notice between `0.1.1-alpha` and `1.0`.
 
 ## License
 

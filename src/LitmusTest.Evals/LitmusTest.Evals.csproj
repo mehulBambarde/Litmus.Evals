@@ -6,7 +6,7 @@
 
   <PropertyGroup>
     <PackageId>LitmusTest.Evals</PackageId>
-    <Version>0.1.0-alpha</Version>
+    <Version>0.1.1-alpha</Version>
     <Authors>Mehul Bambarde</Authors>
     <Description>Deterministic-first evals for LLM output: cheap code-based checks run first, with an LLM judge as an optional later step.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

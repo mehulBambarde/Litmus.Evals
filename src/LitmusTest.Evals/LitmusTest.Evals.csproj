@@ -12,6 +12,9 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>llm;evals;ai;grounding;testing</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/mehulBambarde/Litmus.Evals</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mehulBambarde/Litmus.Evals</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
   <ItemGroup>
